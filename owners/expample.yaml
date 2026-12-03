@@ -1,0 +1,9 @@
+Петров:
+  email: petrov@example.com
+  milestones:
+    - "Project B"
+  keywords:
+    - "сеть"
+    - "маршрутизатор"
+    - "коммутатор"
+    - "микротик"
