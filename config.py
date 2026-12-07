@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+
 import yaml
 import os
 
@@ -13,6 +15,7 @@ YamlIncludeConstructor.add_to_loader_class(
 threshold=3 #необходимое кол-во совпадений ключевых слов
 max_attempts=5
 DB_PATH = os.path.join(env, 'db', 'trac.db')#где в траке лежит бд
+test_env = os.environ.get('TEST_TRAC_ENV', '/var/trac-test')#тестовое бд, trac-admin /var/trac-test initenv
 "/app/keyword_reports"#куда запишутся данные
 main_smtp_host="0.0.0.0"#адрес сервера на котором висит скрипт
 main_smtp_port=1025#порт сервера скрипта

@@ -20,10 +20,10 @@ COPY milestones/ /app/milestones/
 COPY tests/ /app/tests/
 # Путь к подключённому окружению Trac
 ENV TRAC_ENV=/var/trac
-
+ENV TEST_TRAC_ENV=/var/trac-test
 # Каталоги для логов и ошибочных писем
 RUN mkdir -p /app/logs /app/failed_emails
-
+RUN mkdir -p /var/trac-test
 # SMTP
 EXPOSE 1025
 
