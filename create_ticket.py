@@ -3,11 +3,18 @@ from trac.env import Environment
 from trac.ticket.model import Ticket
 from trac.attachment import Attachment
 from StringIO import StringIO
+import logging
 import time
 import sqlite3
 import re
 from config import env, milestone_config, max_attempts
 from worker import get_worker
+logging.basicConfig(
+        filename="/app/logs/logs.txt",
+        filemode="a",
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s: %(message)s"
+    )
 def add_ticket(sender, summary, description, attachments=None):
     trac_env = Environment(env)
 
@@ -40,11 +47,18 @@ def add_ticket(sender, summary, description, attachments=None):
 
     if attachments:
         for filename, content in attachments:
-            attachment = Attachment(trac_env, 'ticket', ticket_id)
-            attachment.insert(
-                filename,
-                StringIO(content),
-                len(content)
-            )
+            try:
+                attachment = Attachment(trac_env, 'ticket', ticket_id)
+                attachment.insert(
+                    filename,
+                    StringIO(content),
+                    len(content)
+                )
+            except Exception:
+                logging.exception(
+                    "Не удалось добавить вложение %s к тикету %s",
+                    filename,
+                    ticket_id
+                )
 
     return ticket_id

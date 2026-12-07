@@ -28,7 +28,7 @@ RUN mkdir -p /var/trac-test
 EXPOSE 1025
 
 # Постоянное хранение логов и ошибочных писем
-VOLUME ["/app/logs"]
+VOLUME ["/app/logs", "/var/trac-test"]
 
 # Запуск SMTP-сервера
 CMD ["python", "/app/smtp_server.py"]
