@@ -58,6 +58,7 @@ def test_ticket_created_successfully(setup_ticket):
 
 def test_ticket_created_without_owner(setup_ticket, monkeypatch):
     trac_env = setup_ticket
+    trac_env.config.set('ticket', 'default_owner', '')
 
     monkeypatch.setattr(
         create_ticket,
