@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t trac-mail-bot-ci .
+
+      - name: Initialize test environment and run tests
+        run: |
+          docker run --rm trac-mail-bot-ci sh -c '
+            trac-admin /var/trac-test initenv "Trac Test" sqlite:db/trac.db &&
+            trac-admin /var/trac-test milestone add Support &&
+            python -m pytest -v /app/tests/
+          '
