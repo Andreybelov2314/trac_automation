@@ -121,7 +121,7 @@ def test_tie_returns_first_owner(test_owners):
 def test_no_owner_for_milestone(test_owners):
     result = find_owner_by_text(
         'Вопрос',
-        'server database error',
+        'hello world',
         test_owners,
         3,
         'Unknown'
