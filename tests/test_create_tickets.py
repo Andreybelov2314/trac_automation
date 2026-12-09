@@ -58,7 +58,6 @@ def test_ticket_created_successfully(setup_ticket):
 
 def test_ticket_created_without_owner(setup_ticket, monkeypatch):
     trac_env = setup_ticket
-    trac_env.config.set('ticket', 'default_owner', '')
 
     monkeypatch.setattr(
         create_ticket,
@@ -75,7 +74,7 @@ def test_ticket_created_without_owner(setup_ticket, monkeypatch):
     ticket = Ticket(trac_env, ticket_id)
 
     assert ticket['summary'] == 'Test without owner'
-    assert not ticket['owner']
+    assert ticket['owner'] == '< default >'
 
 
 def test_ticket_created_without_attachments(setup_ticket):
