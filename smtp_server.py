@@ -7,7 +7,7 @@ import asyncore
 import smtpd
 from datetime import datetime
 from config import main_smtp_host,main_smtp_port
-
+from main import main
 
 
 class MainSMTPServer(smtpd.SMTPServer):
