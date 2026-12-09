@@ -17,7 +17,11 @@ def load_owners(owners_config):
                 'keywords': [
                     re.compile(re.escape(word), re.I)
                     for word in owner['keywords']
-                ]
+                ],
+                'direct_keywords': [
+                        re.compile(re.escape(word), re.I)
+                        for word in owner.get('direct_keywords', [])
+                    ]
             })
 
     return owners
@@ -29,8 +33,8 @@ def find_owner_by_text(subject, body, owners, threshold, milestone):
 
     for owner in owners:
         # Учитываем только владельцев текущего milestone
-        if milestone not in owner['milestones']:
-            continue
+        if any(pattern.search(text) for pattern in owner['direct_keywords']):
+            return owner['email']
 
         # Одно найденное ключевое слово = 1 балл
         score = sum(
